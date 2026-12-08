@@ -398,7 +398,9 @@
         </div>
       </section>
     </div>
-    <!-- Week 09: the script goes last so the page is already loaded. -->
+    <!-- Vue renders the searchable project gallery; custom scripts run after the page loads. -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="gallery.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
