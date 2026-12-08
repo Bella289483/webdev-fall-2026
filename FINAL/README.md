@@ -2,9 +2,9 @@
 
 **Bella Li · Introduction to Web Development · DM-UY 2193**
 
-- **Live site:** [Open BELLA.ZIP 2.0](https://bella289483.github.io/webdev-fall-2026/Final/)
-- **Source code:** [View the Final folder](https://github.com/Bella289483/webdev-fall-2026/tree/main/Final)
-- **Documentation:** [Read this project documentation on GitHub](https://github.com/Bella289483/webdev-fall-2026/blob/main/Final/README.md)
+- **Live site:** [Open BELLA.ZIP 2.0](https://bella289483.github.io/webdev-fall-2026/FINAL/)
+- **Source code:** [View the FINAL folder](https://github.com/Bella289483/webdev-fall-2026/tree/main/FINAL)
+- **Documentation:** [Read this project documentation on GitHub](https://github.com/Bella289483/webdev-fall-2026/blob/main/FINAL/README.md)
 
 ## Project overview
 

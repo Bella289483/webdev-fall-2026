@@ -8,7 +8,7 @@ Assignments for Introduction to Web Development.
 
 ## Final
 
-[Open BELLA.ZIP 2.0](https://bella289483.github.io/webdev-fall-2026/Final/)
+[Open BELLA.ZIP 2.0](https://bella289483.github.io/webdev-fall-2026/FINAL/)
 
 ## Week 12
 
