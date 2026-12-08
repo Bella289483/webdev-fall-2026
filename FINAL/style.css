@@ -1359,6 +1359,60 @@ textarea:focus-visible {
   cursor: pointer;
 }
 
+.archive-search-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 240px) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.archive-search-panel label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--secondary-ink);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.archive-search-panel input,
+.archive-search-panel select {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 5px 8px;
+  color: var(--ink);
+  border: 2px inset #dfe7ef;
+  background: white;
+  font-family: var(--ui-font);
+  font-size: 12px;
+}
+
+.archive-search-status {
+  margin: 0 0 7px;
+  color: var(--secondary-ink);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.archive-search-empty {
+  margin: 0 0 20px;
+  padding: 16px;
+  border: 1px dashed var(--line);
+  background: #fffdf6;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.archive-project[hidden] {
+  display: none;
+}
+
 .archive-content {
   padding: 26px;
   background: var(--paper);
@@ -2026,6 +2080,14 @@ textarea:focus-visible {
   .archive-window {
     width: 94%;
     margin: 20px auto;
+  }
+
+  .archive-search-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .archive-search-status {
+    margin: 0;
   }
 
   .archive-content {

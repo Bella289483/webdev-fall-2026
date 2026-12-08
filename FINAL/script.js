@@ -124,6 +124,40 @@ function updateClock() {
 updateClock()
 window.setInterval(updateClock, 30000)
 
+// The project archive can be searched directly without returning to the home page.
+const archiveSearchInput = document.querySelector('[data-archive-search]')
+const archiveCategorySelect = document.querySelector('[data-archive-category]')
+const archiveProjects = [...document.querySelectorAll('.archive-project')]
+
+function filterArchiveProjects() {
+  if (!archiveSearchInput || !archiveCategorySelect || !archiveProjects.length) return
+
+  const query = archiveSearchInput.value.trim().toLowerCase()
+  const category = archiveCategorySelect.value
+  let visibleCount = 0
+
+  archiveProjects.forEach((project) => {
+    const matchesQuery = project.textContent.toLowerCase().includes(query)
+    const matchesCategory = category === 'All' || project.dataset.projectCategory === category
+    const isVisible = matchesQuery && matchesCategory
+
+    project.hidden = !isVisible
+    if (isVisible) visibleCount += 1
+  })
+
+  const status = document.querySelector('[data-archive-search-status]')
+  if (status) status.textContent = `${visibleCount} project${visibleCount === 1 ? '' : 's'} found`
+
+  const folderCount = document.querySelector('[data-project-folder-count]')
+  if (folderCount) folderCount.textContent = `${visibleCount} folder${visibleCount === 1 ? '' : 's'}`
+
+  const emptyMessage = document.querySelector('[data-archive-search-empty]')
+  if (emptyMessage) emptyMessage.hidden = visibleCount !== 0
+}
+
+archiveSearchInput?.addEventListener('input', filterArchiveProjects)
+archiveCategorySelect?.addEventListener('change', filterArchiveProjects)
+
 // Escape closes the currently targeted About, Contact, Secret, or media window.
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape' || !window.location.hash) return

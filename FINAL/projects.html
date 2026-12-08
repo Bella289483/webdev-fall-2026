@@ -33,7 +33,25 @@
           <button class="theme-toolbar-button" type="button" data-theme-toggle aria-pressed="false">
             ◐ <span data-theme-label>PINK MODE</span>
           </button>
-          <span>4 folders</span>
+          <span data-project-folder-count>4 folders</span>
+        </div>
+
+        <div class="archive-search-panel" aria-label="Search and filter projects">
+          <label>
+            <span>SEARCH PROJECTS</span>
+            <input data-archive-search type="search" placeholder="Try: jade, TouchDesigner..." />
+          </label>
+          <label>
+            <span>FILE TYPE</span>
+            <select data-archive-category>
+              <option value="All">All projects</option>
+              <option value="Product Design">Product Design</option>
+              <option value="Interactive Media">Interactive Media</option>
+              <option value="Social Campaign">Social Campaign</option>
+              <option value="Visual Design">Visual Design</option>
+            </select>
+          </label>
+          <p class="archive-search-status" data-archive-search-status aria-live="polite">4 projects found</p>
         </div>
 
         <div class="archive-content">
@@ -43,7 +61,9 @@
             <p>This archive collects four projects across product design, interactive media, social campaigns and character-focused visual design.</p>
           </header>
 
-          <article class="archive-project featured-project" id="jadeite-app">
+          <p class="archive-search-empty" data-archive-search-empty hidden>No matching projects. Try another keyword or file type.</p>
+
+          <article class="archive-project featured-project" id="jadeite-app" data-project-category="Product Design">
             <div class="archive-number">01</div>
             <a
               class="archive-art jadeite-project-art zoomable-image"
@@ -71,7 +91,7 @@
             </div>
           </article>
 
-          <article class="archive-project featured-project" id="one-sided">
+          <article class="archive-project featured-project" id="one-sided" data-project-category="Interactive Media">
             <div class="archive-number">02</div>
             <a
               class="archive-art one-sided-project-art zoomable-image video-preview"
@@ -100,7 +120,7 @@
             </div>
           </article>
 
-          <article class="archive-project featured-project" id="find-me-adopt-me">
+          <article class="archive-project featured-project" id="find-me-adopt-me" data-project-category="Social Campaign">
             <div class="archive-number">03</div>
             <a
               class="archive-art find-me-project-art zoomable-image video-preview"
@@ -129,7 +149,7 @@
             </div>
           </article>
 
-          <article class="archive-project featured-project" id="idore-cast-pass">
+          <article class="archive-project featured-project" id="idore-cast-pass" data-project-category="Visual Design">
             <div class="archive-number">04</div>
             <a
               class="archive-art idore-project-art zoomable-image"
