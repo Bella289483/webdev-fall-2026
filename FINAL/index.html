@@ -32,7 +32,7 @@
             <main id="desktop" aria-label="BELLA.ZIP retro desktop">
               <!-- Normal links and CSS-only popup links keep the navigation simple. -->
               <nav class="desktop-icons" aria-label="Desktop shortcuts">
-                <a class="desktop-icon" href="projects.html">
+                <a class="desktop-icon" href="#projects-window">
                   <span class="icon-picture icon-computer" aria-hidden="true">▣</span>
                   <span>PROJECTS</span>
                 </a>
@@ -119,7 +119,7 @@
                     </figure>
 
                     <ul class="folder-list" aria-label="Portfolio sections">
-                      <li><a href="projects.html"><span class="mini-folder" aria-hidden="true"></span>PROJECTS →</a></li>
+                      <li><a href="#projects-window"><span class="mini-folder" aria-hidden="true"></span>PROJECT SEARCH →</a></li>
                       <li><a href="#about-window"><span class="mini-folder" aria-hidden="true"></span>ABOUT ME →</a></li>
                       <li><a href="projects.html#idore-cast-pass"><span class="mini-folder" aria-hidden="true"></span>IDORE DESIGN →</a></li>
                       <li><a href="#contact-window"><span class="mini-folder" aria-hidden="true"></span>CONTACT →</a></li>
@@ -398,9 +398,7 @@
         </div>
       </section>
     </div>
-    <!-- Vue renders the searchable project gallery; custom scripts run after the page loads. -->
-    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-    <script src="gallery.js"></script>
+    <!-- Week 09: the script goes last so the page is already loaded. -->
     <script src="script.js"></script>
   </body>
 </html>
