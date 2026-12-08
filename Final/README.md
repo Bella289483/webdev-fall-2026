@@ -1,37 +1,71 @@
-BELLA.ZIP 2.0 — Final Project Proposal
-Bella Li | Introduction to Web Development
+# BELLA.ZIP 2.0 — Final Project
 
-View my midterm website · View my midterm code
-Project idea
-For my final project, I want to turn BELLA.ZIP, my retro desktop-style portfolio, into an interactive portfolio that visitors can explore like a personal computer. I will keep the visual style and the existing project case studies, but add new ways to open and manage windows, find projects, and personalize the desktop.
+**Bella Li · Introduction to Web Development · DM-UY 2193**
 
-My midterm already has a desktop layout, CSS-only pop-up windows, a projects page, a contact form, and a small JavaScript script that displays a random note. For the final, I want visitors' actions to change the interface, and I want the project gallery to be generated from data rather than written as a fixed set of cards.
-Planned features
-1. Interactive desktop windows: Make the welcome, projects, and music windows respond to real buttons. Visitors can minimize a window and restore it from the taskbar. I will use JavaScript events and classList to control their visibility. The existing About and Contact pop-ups can keep their CSS :target behavior.
-2. A searchable, filterable project gallery: Store project titles, categories, images, and links in an array of JavaScript objects. Visitors can type a keyword or select a category to find a project. I plan to try Vue 3, loaded through a CDN, to render and filter this part of the page while writing my own JavaScript for the window and theme controls.
-3. More complete project content: Keep the existing Jadeite, One Sided, Find Me, Adopt Me, and IDORE case studies. Add a complete case study for my Voice Snake project, including a description and visual documentation. Every project card will lead to its corresponding section on the projects page.
-4. A desktop theme that remembers the visitor's choice: Add a button to switch between the original blue theme and a pink theme. Save the choice with localStorage so it remains after the page is refreshed and when the visitor moves between the two pages.
-5. Responsive and accessible interactions: Make the new controls usable with a keyboard and on a phone. Give buttons clear labels, keep text readable, and check that links, images, videos, and the contact form still work.
-Connection to class
-- Week 11: classList, user input, and localStorage for windows, search, and theme memory.
-- Week 12: JavaScript objects and arrays of objects for project information.
-- Earlier lessons: HTML, CSS, media queries, and GitHub Pages for the overall layout and publication.
-- Framework attempt: I plan to try Vue 3 for the gallery, with my own JavaScript for the other interactions.
-Bootstrap plan
-I do not plan to use Bootstrap components. I will continue using my own CSS to keep the desktop interface consistent with BELLA.ZIP's visual style.
-To-do list
-- [ ] Create a separate final-project copy of the midterm files.
-- [ ] Replace decorative window controls with accessible buttons and connect the taskbar restore buttons.
-- [ ] Create a project data array and try Vue 3 for the searchable, filterable gallery.
-- [ ] Add the Voice Snake case study and connect every gallery card to a complete project section.
-- [ ] Build the two themes and save the selected theme with localStorage.
-- [ ] Test the complete site on desktop and mobile, including keyboard navigation and existing links, videos, and contact form.
-- [ ] Publish the finished final project with GitHub Pages and update this README with the final link.
-Planned files
-- index.html: desktop, taskbar, window controls, gallery controls, and theme button.
-- projects.html: project case studies, including the new Voice Snake section, and theme button.
-- style.css: visual styles, theme colors, responsive layouts, and window states.
-- script.js: custom window and theme behavior; retain the existing random note.
-- gallery.js (new): project objects and the Vue gallery logic.
-- assets/: existing images and any new project images.
-I will adjust the scope based on the instructor's feedback. The updated proposal presentation date is awaiting confirmation.
+- **Live site:** [Open BELLA.ZIP 2.0](https://bella289483.github.io/webdev-fall-2026/Final/)
+- **Source code:** [View the Final folder](https://github.com/Bella289483/webdev-fall-2026/tree/main/Final)
+- **Documentation:** [Read this project documentation on GitHub](https://github.com/Bella289483/webdev-fall-2026/blob/main/Final/README.md)
+
+## Project overview
+
+BELLA.ZIP 2.0 turns my midterm portfolio into an interactive early-2000s desktop. I kept the original visual identity and project case studies, then added JavaScript-driven window controls, a searchable project archive, two saved themes, responsive behavior, and keyboard-friendly interactions.
+
+## Final features
+
+- Welcome, Projects, and Music windows can be minimized, closed, and restored from the taskbar.
+- The project gallery is rendered from an array of JavaScript objects with Vue 3.
+- Visitors can search by keyword and filter projects by category.
+- Blue and pink desktop themes are saved with `localStorage` and shared between pages.
+- The taskbar displays the visitor's current date and time.
+- About, Contact, project media, and secret-note pop-ups remain available.
+- The layout adapts to desktop, tablet, and phone screens.
+- Controls have accessible labels, visible keyboard focus, Escape-to-close behavior, and reduced-motion support.
+
+## Process
+
+1. I copied the midterm into a separate final-project folder so the original submission stayed unchanged.
+2. I changed the decorative window dots into real buttons and connected them to JavaScript event listeners and taskbar restore buttons.
+3. I moved the home-page project information into `projectData`, an array of objects in `gallery.js`.
+4. I used Vue computed values to create live keyword search, category filtering, and a result count.
+5. I created blue and pink CSS-variable themes and used `localStorage` to remember the visitor's selection.
+6. I refined the responsive layouts and keyboard behavior, then checked both pages and their media links.
+
+## How the source code works
+
+- `index.html` contains the desktop, taskbar, interactive windows, gallery controls, and pop-up content.
+- `projects.html` contains the four complete project case studies and media previews.
+- `style.css` controls the retro desktop design, window states, both themes, accessibility states, and responsive layouts.
+- `script.js` handles the random note, window controls, theme memory, live clock, session boot animation, and keyboard behavior.
+- `gallery.js` contains the project objects and the Vue logic for rendering, searching, and filtering the gallery.
+- `assets/` contains the portrait and project images used by both pages.
+
+The main gallery starts with `projectData`. Vue stores the search text and selected category, then a computed `filteredProjects` value checks each project's title, category, and keywords. When either input changes, Vue automatically renders the matching cards.
+
+## Issues I encountered
+
+- The midterm windows looked interactive but were mostly CSS-only, so I needed to add behavior without changing the visual style.
+- A desktop interface can become too small on a phone. I changed the windows and project controls to stack vertically at smaller widths.
+- Browser storage can be unavailable in private or restricted browsing modes, so the theme code uses a fallback and the site still works without saved preferences.
+- Vue loads from a CDN. I added a plain HTML fallback link to the full project archive in case the library cannot load.
+
+## What I learned
+
+This project helped me connect the DOM topics from class: `querySelector`, event listeners, `classList`, arrays of objects, user input, and `localStorage`. I also learned how Vue computed values can keep a data-driven interface synchronized without manually rebuilding the gallery after every input.
+
+## Scope decisions
+
+The proposal included more project-content expansion. For the finished version, I kept the four complete projects already supported by real images and case-study material, and focused the final scope on reliable interaction, search, themes, responsive design, and accessibility.
+
+## Next steps
+
+- Add optional draggable and resizable desktop windows.
+- Add more process images and detailed outcomes to each case study.
+- Replace the CDN version of Vue with a local build if the project grows.
+- Continue testing with more screen sizes and assistive technologies.
+
+## Class connections
+
+- Week 10–11: DOM events, toggling classes, user input, and local storage
+- Week 12: JavaScript objects and arrays of objects
+- Earlier lessons: semantic HTML, custom CSS, responsive design, forms, and GitHub Pages
+- Framework experiment: Vue 3 for the project gallery
